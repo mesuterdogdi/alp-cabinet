@@ -34,78 +34,59 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 const legacyRoutes = { '#services': '/services', '#approach': '/process', '#about': '/about', '#contact': '/contact' };
 if (location.pathname === '/' && legacyRoutes[location.hash]) location.replace(legacyRoutes[location.hash]);
 
-const inspiration = document.querySelector('.kitchen-photo');
-if (inspiration && inspiration.querySelector('.photo-toggle')) {
-  const slides = [
-  {
-    "src": "/kitchen-inspiration.webp",
-    "alt": "Black cabinetry and a marble waterfall island",
-    "category": "Kitchen inspiration"
-  },
-  {
-    "src": "/gallery-vanity.webp",
-    "alt": "Oak bathroom vanity with a stone countertop",
-    "category": "Bathroom inspiration"
-  },
-  {
-    "src": "/gallery-laundry.webp",
-    "alt": "Laundry cabinets with a wood folding counter",
-    "category": "Laundry inspiration"
-  },
-  {
-    "src": "/gallery-hood.webp",
-    "alt": "Wood range hood and floating shelves",
-    "category": "Custom cabinet inspiration"
-  },
-  {
-    "src": "/gallery-tray.webp",
-    "alt": "Roll-out storage tray for pots and pans",
-    "category": "Custom cabinet inspiration"
-  }
-];
-  let photo = inspiration.querySelector('img');
-  let decoding = false;
-  const caption = inspiration.querySelector('figcaption');
-  const toggle = inspiration.querySelector('.photo-toggle');
+const viewer = document.querySelector('.project-viewer');
+if (viewer) {
+  const slides = [...viewer.querySelectorAll('.project-slide')];
+  const thumbs = [...viewer.querySelectorAll('.project-strip button')];
+  const category = viewer.querySelector('.project-category');
+  const caption = viewer.querySelector('.project-caption p');
+  const playback = viewer.querySelector('.playback');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = 0;
-  let remaining = [];
-  let timer;
   let playing = !motion.matches;
-  async function advance() {
-    if (decoding) return;
-    if (!remaining.length) remaining = slides.map((_, i) => i).filter(i => i !== active);
-    const pick = Math.floor(Math.random() * remaining.length);
-    const [index] = remaining.splice(pick, 1);
-    const slide = slides[index];
-    const next = new Image();
-    next.src = slide.src;
-    decoding = true;
-    try { await next.decode(); } catch { return; } finally { decoding = false; }
-    if (!playing || document.hidden) return;
-    const previous = photo;
-    previous.setAttribute('aria-hidden', 'true');
-    next.alt = slide.alt;
-    next.className = 'entering';
-    previous.after(next);
-    next.getBoundingClientRect(); // Establish the starting opacity before the crossfade.
-    next.className = 'showing';
-    previous.className = 'leaving';
-    if (motion.matches) previous.remove();
-    else setTimeout(() => previous.remove(), 1250);
-    photo = next;
-    caption.textContent = slide.category + ' · ' + slide.alt;
-    active = index;
+  let current = 0;
+  let timer;
+  let remaining = [];
+
+  function show(index) {
+    slides[current].classList.remove('active');
+    slides[current].setAttribute('aria-hidden', 'true');
+    thumbs[current].setAttribute('aria-pressed', 'false');
+    current = index;
+    const thumb = thumbs[current];
+    slides[current].classList.add('active');
+    slides[current].removeAttribute('aria-hidden');
+    thumb.setAttribute('aria-pressed', 'true');
+    category.href = '/gallery/' + thumb.dataset.category;
+    category.textContent = thumb.dataset.label + ' ↗';
+    caption.textContent = thumb.getAttribute('aria-label');
+    remaining = remaining.filter(i => i !== current);
   }
+
   function schedule() {
-    clearInterval(timer);
-    toggle.textContent = playing ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-label', toggle.textContent + ' gallery slideshow');
-    if (playing && !document.hidden) timer = setInterval(advance, 4500);
+    clearTimeout(timer);
+    playback.textContent = playing ? 'Ⅱ' : '▶';
+    playback.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    if (!playing || document.hidden) return;
+    timer = setTimeout(() => {
+      if (!remaining.length) remaining = slides.map((_, i) => i).filter(i => i !== current);
+      show(remaining[Math.floor(Math.random() * remaining.length)]);
+      schedule();
+    }, 4200);
   }
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => { playing = !playing; schedule(); });
+
+  function choose(index) {
+    playing = false;
+    show(index);
+    schedule();
+  }
+  thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => choose(index)));
+  viewer.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => choose((current + slides.length + Number(button.dataset.step)) % slides.length));
+  });
+  playback.addEventListener('click', () => { playing = !playing; schedule(); });
   motion.addEventListener('change', () => { playing = !motion.matches; schedule(); });
   document.addEventListener('visibilitychange', schedule);
+  viewer.querySelector('.project-strip').hidden = false;
+  viewer.querySelector('.project-controls').hidden = false;
   schedule();
 }
