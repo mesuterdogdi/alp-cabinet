@@ -37,7 +37,8 @@ if (location.pathname === '/' && legacyRoutes[location.hash]) location.replace(l
 const viewer = document.querySelector('.project-viewer');
 if (viewer) {
   const slides = [...viewer.querySelectorAll('.project-slide')];
-  const thumbs = [...viewer.querySelectorAll('.project-strip button')];
+  const strip = viewer.querySelector('.project-strip');
+  const thumbs = [...strip.querySelectorAll('button')];
   const category = viewer.querySelector('.project-category');
   const caption = viewer.querySelector('.project-caption p');
   const playback = viewer.querySelector('.playback');
@@ -56,6 +57,10 @@ if (viewer) {
     slides[current].classList.add('active');
     slides[current].removeAttribute('aria-hidden');
     thumb.setAttribute('aria-pressed', 'true');
+    strip.scrollTo({
+      left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2,
+      behavior: motion.matches ? 'instant' : 'smooth'
+    });
     category.href = '/gallery/' + thumb.dataset.category;
     category.textContent = thumb.dataset.label + ' ↗';
     caption.textContent = thumb.getAttribute('aria-label');
@@ -86,7 +91,7 @@ if (viewer) {
   playback.addEventListener('click', () => { playing = !playing; schedule(); });
   motion.addEventListener('change', () => { playing = !motion.matches; schedule(); });
   document.addEventListener('visibilitychange', schedule);
-  viewer.querySelector('.project-strip').hidden = false;
+  strip.hidden = false;
   viewer.querySelector('.project-controls').hidden = false;
   schedule();
 }

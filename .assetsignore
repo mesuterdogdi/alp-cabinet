@@ -8,6 +8,7 @@
 !/_redirects
 
 !/gallery-*.webp
+!/gallery-*.jpg
 
 !/gallery/
 !/gallery/*.html
