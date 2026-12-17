@@ -12,3 +12,9 @@
 
 !/gallery/
 !/gallery/*.html
+
+!/logo-200.webp
+!/favicon.png
+!/og-image.jpg
+!/robots.txt
+!/sitemap.xml
