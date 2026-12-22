@@ -455,3 +455,53 @@ h1 > span { color: var(--gold); font-family: Georgia, serif; font-style: italic;
 .form-note { color:var(--muted); font-size:13px; }
 .form-note a { color:var(--ink); text-decoration:underline; }
 @media(max-width:480px){ .estimate-form { grid-template-columns:1fr; padding:22px; } }
+
+/* Phone layout polish */
+@media (max-width:700px) {
+  body { font-size:15px; }
+  .header-inner { min-height:72px; }
+  .header-inner .header-call { display:none; }
+  .header-inner .brand span { display:block; font-size:17px; }
+  .header-inner .brand small { font-size:7.5px; letter-spacing:1.8px; }
+  .page-picker .menu-toggle { min-height:44px; padding:.55rem .95rem; gap:.7rem; font-size:15px; }
+  #nav { top:auto; }
+  .page-picker #nav a { padding:.9rem 1rem; font-size:17px; }
+  .lead, .page-heading .lead { font-size:16px; line-height:1.65; }
+  .hero-copy .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .hero-copy .button, .button { font-size:14px; min-height:52px; padding:14px 16px; gap:12px; }
+  .hero-copy .button { justify-content:center; }
+  .phone-inline { font-size:15px; padding:6px 0; }
+  .project-stage { aspect-ratio:3/2; }
+  .project-category { display:inline-block; padding:4px 0; font-size:13px; }
+  .project-strip { grid-auto-columns:23%; }
+  .option p, .home-bottom p { font-size:14px; line-height:1.6; }
+  .option h2 { font-size:18px; }
+  .text-link { font-size:15px; padding:6px 0; }
+  .service-grid article { display:grid; grid-template-columns:34px 1fr; column-gap:14px; align-items:center; padding:20px; }
+  .service-grid svg { width:34px; height:34px; margin:0; }
+  .service-grid h2 { font-size:19px; margin:0; }
+  .service-grid p { grid-column:1/-1; margin-top:10px; font-size:15px; line-height:1.65; }
+  .supply-panel { border:1px solid var(--line); padding:22px; }
+  .supply-panel h2 { font-size:20px; }
+  .supply-panel p:not(.eyebrow), .custom-services li { font-size:15px; line-height:1.65; }
+  .custom-services li { margin-top:.35rem; }
+  .compact-cta p, .process-list p { font-size:15px; line-height:1.65; }
+  .process-list h2 { font-size:20px; }
+  .original-about .original-copy > p:not(.eyebrow) { font-size:15px; line-height:1.75; }
+  .original-about .signature small { font-size:10px; }
+  .contact-row span { font-size:11px; }
+  .contact-row strong { font-size:22px; }
+  .estimate-form label, .form-note { font-size:14px; }
+  .gallery-filters { flex-wrap:nowrap; overflow-x:auto; margin-inline:-16px; padding:0 16px 4px; scrollbar-width:none; }
+  .gallery-filters::-webkit-scrollbar { display:none; }
+  .gallery-filters button { flex:none; white-space:nowrap; min-height:44px; font-size:15px; }
+  .gallery .page-heading > a { padding:6px 0; font-size:15px; }
+  .category-photos figcaption { font-size:15px; }
+  .cabinet-footer { gap:1.6rem; }
+  .cabinet-footer nav { gap:0 1.5rem; }
+  .cabinet-footer nav a, .footer-contact a { display:block; padding:.45rem 0; font-size:15px; }
+  .cabinet-footer small { font-size:13px; }
+  .footer-brand span { font-size:14px; }
+  .mobile-call { background:var(--gold); color:#000; font-size:16px; padding:15px 20px calc(15px + env(safe-area-inset-bottom)); box-shadow:0 -6px 20px #0008; }
+  .mobile-call > span, .mobile-call svg { color:#000; font-weight:600; }
+}
